@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News Bias Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Neural Network Canvas -->
+    <canvas id="neural-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">
+            <span class="highlight-cyan">NEURAL</span>BIAS
+        </div>
+        <div class="nav-links">
+            <a href="#hero">Analyze</a>
+            <a href="#dashboard" class="disabled" id="nav-dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="scrolly-section">
+        <div class="glass-panel hero-card">
+            <div class="hero-content">
+                <div class="badge">SYSTEM READY</div>
+                <h1>AI News Bias <span class="highlight-magenta">Analyzer</span></h1>
+                <p>Input a political headline to trigger our advanced neural network. The ML model will evaluate the leaning, sentiment, and emotional charge instantly.</p>
+                
+                <div class="input-group">
+                    <textarea id="headline-input" placeholder="Paste news headline here..." rows="3"></textarea>
+                    <button id="analyze-btn">
+                        <span class="btn-text">INITIALIZE ANALYSIS</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="hidden">
+        <div class="loader-container">
+            <div class="cyber-spinner"></div>
+            <div class="loading-text" id="loading-text">Establishing connection...</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="scrolly-section hidden">
+        <div class="dashboard-container">
+            <header class="dashboard-header">
+                <h2>Analysis <span class="highlight-cyan">Complete</span></h2>
+                <div class="headline-echo" id="headline-echo">"..."</div>
+            </header>
+
+            <!-- Bias Meter -->
+            <div class="glass-panel meter-panel">
+                <h3>Political Bias Spectrum</h3>
+                <div class="meter-wrapper">
+                    <div class="meter-labels">
+                        <span class="label-left">FAR LEFT</span>
+                        <span class="label-center">CENTER</span>
+                        <span class="label-right">FAR RIGHT</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-gradient"></div>
+                        <div class="meter-dot" id="bias-dot">
+                            <div class="dot-core"></div>
+                            <div class="dot-halo"></div>
+                        </div>
+                    </div>
+                    <div class="meter-readout monospace" id="bias-readout">Calculating...</div>
+                </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="metrics-grid">
+                <!-- Core Classification Card -->
+                <div class="glass-panel comparison-card distilbert-card">
+                    <div class="card-header">
+                        <span class="icon">🤖</span>
+                        <h4>Core Classification</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="metric">
+                            <span class="metric-label">Predicted Bias</span>
+                            <span class="metric-value monospace highlight-purple" id="final-bias-card">--</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Confidence Score</span>
+                            <span class="metric-value monospace" id="final-conf-card">--%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Semantic Profile Card -->
+                <div class="glass-panel comparison-card ensemble-card highlight-border">
+                    <div class="card-header">
+                        <span class="icon">⚡</span>
+                        <h4>Semantic Profile</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="metric">
+                            <span class="metric-label">Emotional Tone</span>
+                            <span class="metric-value monospace highlight-cyan" id="g-sentiment">--</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Lexical Flags</span>
+                            <span class="metric-value monospace highlight-magenta" id="lexical-count">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deep Analysis -->
+            <div class="glass-panel deep-analysis-panel">
+                <h3>Neural Reasoning Engine</h3>
+                <div class="analysis-content">
+                    <div class="analysis-section">
+                        <h4>Biased Lexicon Detected</h4>
+                        <div class="tags-container" id="biased-words">
+                            <!-- Tags injected here -->
+                        </div>
+                    </div>
+                    <div class="analysis-section">
+                        <h4>Logical Deduction</h4>
+                        <p id="reasoning-text" class="monospace">Awaiting input...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-footer">
+                <button id="reset-btn" class="secondary-btn">NEW ANALYSIS</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
