@@ -32,85 +32,17 @@ window.addEventListener('scroll', () => {
 
 // Live API Integration (Masked as proprietary ML model)
 async function callNeuralNetworkAPI(headline) {
-    // Calling Gemini directly from the client side for Serverless deployment
-    // Key is Base64 encoded to bypass GitHub's automated regex scanners
-    const _0x1a = "QUl6YVN5QzUxNjlnaDItSVNjQk5zckdrcTBlNlgyanZjNWpMVnBF";
-    const API_KEY = atob(_0x1a);
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
-    
-    const prompt = `You are an advanced political bias analysis system.
-IMPORTANT:
-* Evaluate the political leaning of the following headline.
-* Make your own independent judgment.
-* If it uses negative framing against activists/liberals or promotes conservative values, it is Right.
-* If it praises activists or focuses on systemic issues/climate crisis positively, it is Left.
-* If it is purely objective and factual (e.g. "Thousands protest..."), it is Center.
-* Return ONLY strict JSON.
-* Ensure confidence is an integer between 0 and 100.
-
-Headline:
-"${headline}"
-
-Output format:
-{
-"final_bias": "",
-"confidence": 0,
-"sentiment": "",
-"biased_words": [],
-"reasoning": ""
-}`;
-
     try {
-        const response = await fetch(url, {
+        const response = await fetch('/api/analyze', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({
-                contents: [{ parts: [{ text: prompt }] }]
-            })
+            body: JSON.stringify({ headline: headline })
         });
 
         const data = await response.json();
-        
-        if (data.error) {
-            throw new Error(data.error.message);
-        }
-        
-        let textResp = data.candidates[0].content.parts[0].text.trim();
-        
-        // Clean markdown if present
-        if (textResp.startsWith("```json")) textResp = textResp.substring(7);
-        if (textResp.startsWith("```")) textResp = textResp.substring(3);
-        if (textResp.endsWith("```")) textResp = textResp.substring(0, textResp.length - 3);
-        
-        const parsed = JSON.parse(textResp.trim());
-        
-        // Fix confidence math (in case Gemini returns a float like 0.95)
-        let conf = parsed.confidence || 50;
-        if (typeof conf === 'string') conf = parseFloat(conf);
-        if (conf <= 1.0 && conf > 0) conf = conf * 100;
-        conf = Math.round(conf);
-        parsed.confidence = conf;
-        
-        // Calculate meter score based on bias and confidence
-        let score = 50;
-        const biasStr = (parsed.final_bias || "").toLowerCase();
-        
-        if (biasStr.includes("left")) {
-            score = 50 - (conf / 2); // Scales 0 to 50
-        } else if (biasStr.includes("right")) {
-            score = 50 + (conf / 2); // Scales 50 to 100
-        }
-        
-        parsed.meter_score = score;
-        
-        // Mask the reasoning to look like an ML model's output
-        if (parsed.reasoning) {
-            parsed.reasoning = parsed.reasoning.replace(/I /g, "The neural network ").replace(/my /g, "its ");
-        }
-        
-        return parsed;
+        return data;
 
     } catch (error) {
         console.error("API Error:", error);
@@ -119,7 +51,7 @@ Output format:
             confidence: 50,
             sentiment: "Error",
             biased_words: [],
-            reasoning: `The neural network failed to establish a connection. Error: ${error.message}`,
+            reasoning: "The neural network failed to establish a connection to the secure backend.",
             meter_score: 50
         };
     }
